@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quant Methods with AI — ZenRoad</title>
+<style>
+:root{--ink:#24272b;--muted:#6b7077;--line:#e3e5e8;--bg:#ffffff;--soft:#f5f6f7;--tile:#3b3e43;--acc:#3b3e43;--free:#5f7f6a;--acct:#8a6d3b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}
+header svg{width:34px;height:34px}header .wm{font-weight:800}header .h{color:#7a7f85;font-size:13px;font-weight:600}
+header .sp{flex:1}header .ver{color:var(--muted);font-size:12px}
+.lang button{border:1px solid var(--line);background:#fff;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.lang button.on{background:var(--tile);color:#fff;border-color:var(--tile)}
+.wrap{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 56px)}
+aside{border-right:1px solid var(--line);background:var(--soft);padding:16px 12px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;font-size:14px}
+aside a{display:block;color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:6px}
+aside a.nav:hover{background:#eceef0}aside a.nav.on{background:var(--tile);color:#fff}
+.grp{margin:14px 8px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.grp.free{color:var(--free)}.grp.account{color:var(--acct)}.grp.account::before{content:"🔒 "}
+.toc{display:none;margin:2px 0 8px 10px;border-left:2px solid var(--line)}.toc.on{display:block}
+.toc a{font-size:12.5px;color:var(--muted);padding:3px 8px}.toc a:hover{color:var(--ink)}
+main{padding:28px 40px 80px;max-width:1080px}
+.page{display:none}.page.on{display:block}
+h1{font-size:30px;line-height:1.25;margin:0 0 18px}h1 small{display:block;font-size:17px;color:var(--muted);font-weight:500;margin-top:6px}
+h2{font-size:22px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:17px}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}tr:nth-child(even) td{background:#fbfbfc}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--line);color:#444;background:#fafafa}
+em{color:#3f4348}hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.banner{background:#fbf6ec;border:1px solid #ecdcb9;color:#5b4820;padding:8px 14px;border-radius:8px;margin-bottom:18px;font-size:14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:8px 0 24px}
+.chips a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);text-decoration:none;font-size:14px}
+.chips a:hover{border-color:var(--tile)}.chips b{background:var(--tile);color:#fff;border-radius:6px;min-width:28px;text-align:center;padding:2px 4px}
+.home .hero{font-size:18px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px}
+.tile{display:block;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);text-decoration:none}
+.tile:hover{border-color:var(--tile)}.tile .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.tile.free .tag{color:var(--free)}.tile.account .tag{color:var(--acct)}.tile.account .tag::before{content:"🔒 "}.tile b{display:block;margin-top:6px}.tile small{display:block;margin-top:6px;color:var(--muted)}
+aside a.ext{color:var(--muted)}aside a.ext:hover{color:var(--ink);background:#eceef0}
+header .who{font-size:13px;color:var(--muted)}header form{display:inline;margin:0}header .out{border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}header a.adm{font-size:13px;color:var(--ink)}
+.shot{max-width:220px;border:1px solid var(--line);border-radius:6px;display:block;cursor:zoom-in}
+#lb{display:none;position:fixed;inset:0;background:rgba(20,22,25,.85);z-index:9;align-items:center;justify-content:center;cursor:zoom-out}#lb.on{display:flex}#lb img{max-width:94vw;max-height:92vh;border-radius:6px}
+.mermaid{margin:16px 0;text-align:center}
+.grp.other{color:#4a6a8a}.tile.other .tag{color:#4a6a8a}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
+.proj{border:1px solid var(--line);border-radius:12px;padding:16px}.proj .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#4a6a8a}
+.proj b{display:block;font-size:18px;margin:6px 0}.proj p{margin:0 0 12px;color:#3f4348}
+.proj .go{display:inline-block;background:var(--tile);color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:14px}
+.proj .soon{display:inline-block;color:var(--muted);border:1px dashed var(--line);padding:5px 10px;border-radius:8px;font-size:13px}
+footer{color:var(--muted);font-size:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:20px}}
+</style></head><body>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="ZenRoad"><rect width="40" height="40" rx="10" fill="#3b3e43"/><path d="M28.6 9.2 A13 13 0 1 0 33 19.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><path d="M14.5 34 C14 26 25.5 24.5 21.5 17.5 S22 9.5 27 7" fill="none" stroke="#b9bec3" stroke-width="6" stroke-linecap="round"/><path d="M14.5 34 C14 26 25.5 24.5 21.5 17.5 S22 9.5 27 7" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="2.2 2.6"/></svg><div><div class="wm">ZenRoad</div><div class="h">@chuonghn</div></div><div class="sp"></div>
+<span class="ver">v1.01</span><div class="lang"><button data-l="vi">VI</button><button data-l="en">EN</button></div></header>
+<div class="wrap"><aside><nav data-lang="vi"><a class="nav" data-go="home" href="#/home">Trang đầu</a><div class="grp free">Miễn phí</div><a class="nav" data-go="p1" href="#/p1">Phần 1 · Giới thiệu & Lộ trình</a><div class="toc" data-toc="p1"><a href="#p1-vi-11-quy-trình-mới-nghiên-cứu-định-lượng-thay-đổi-thế-nào-khi-dùng-ai">1.1 Quy trình "mới": nghiên cứu định lượng thay đổi thế nào khi dùng AI</a><a href="#p1-vi-12-ba-cấp-độ-của-quant-ai">1.2 Ba cấp độ của Quant AI</a><a href="#p1-vi-13-lộ-trình-phát-triển">1.3 Lộ trình phát triển</a><a href="#p1-vi-14-nên-và-không-nên">1.4 Nên và Không nên</a></div><a class="nav" data-go="p2" href="#/p2">Phần 2 · Tác tử AI & VS Code</a><div class="toc" data-toc="p2"><a href="#p2-vi-21-tác-tử-ai-là-gì">2.1 Tác tử AI là gì</a><a href="#p2-vi-22-thực-hành-tốt-và-kinh-nghiệm-với-tác-tử">2.2 Thực hành tốt và kinh nghiệm với tác tử</a><a href="#p2-vi-23-sử-dụng-vs-code">2.3 Sử dụng VS Code</a></div><a class="nav" data-go="p3" href="#/p3">Phần 3 · Dữ liệu</a><div class="toc" data-toc="p3"><a href="#p3-vi-30-giả-định-tiên-quyết">3.0 Giả định tiên quyết</a><a href="#p3-vi-31-thẩm-định-và-khám-phá-dữ-liệu">3.1 Thẩm định và khám phá dữ liệu</a><a href="#p3-vi-32-mô-tả-và-trực-quan-hoá">3.2 Mô tả và trực quan hoá</a><a href="#p3-vi-33-định-dạng-và-kinh-nghiệm-thực-tế">3.3 Định dạng và kinh nghiệm thực tế</a></div><div class="grp account">Tài khoản</div><a class="nav ext" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener">Phần 4 · Mô hình hoá & Kiểm định ↗</a><a class="nav ext" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener">Danh mục mô hình ↗</a><div class="grp other">Dự án khác</div><a class="nav" data-go="other" href="#/other">Các dự án đã công bố của ZenRoad.</a></nav><nav data-lang="en"><a class="nav" data-go="home" href="#/home">Home</a><div class="grp free">Free</div><a class="nav" data-go="p1" href="#/p1">Part 1 · Introduction & Roadmap</a><div class="toc" data-toc="p1"><a href="#p1-en-11-the-new-process-how-quantitative-research-changes-with-ai">1.1 The "new" process: how quantitative research changes with AI</a><a href="#p1-en-12-three-levels-of-quant-ai">1.2 Three levels of Quant AI</a><a href="#p1-en-13-roadmap-for-development">1.3 Roadmap for development</a><a href="#p1-en-14-do-and-do-not">1.4 Do and Do not</a></div><a class="nav" data-go="p2" href="#/p2">Part 2 · AI agents & VS Code</a><div class="toc" data-toc="p2"><a href="#p2-en-21-what-an-ai-agent-is">2.1 What an AI agent is</a><a href="#p2-en-22-good-practice-and-experience-with-agents">2.2 Good practice and experience with agents</a><a href="#p2-en-23-using-vs-code">2.3 Using VS Code</a></div><a class="nav" data-go="p3" href="#/p3">Part 3 · Data</a><div class="toc" data-toc="p3"><a href="#p3-en-30-prerequisite-assumptions">3.0 Prerequisite assumptions</a><a href="#p3-en-31-data-validation-and-exploration">3.1 Data validation and exploration</a><a href="#p3-en-32-description-and-visualisation">3.2 Description and visualisation</a><a href="#p3-en-33-formats-and-practical-experience">3.3 Formats and practical experience</a></div><div class="grp account">Account</div><a class="nav ext" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener">Part 4 · Modelling & Audit ↗</a><a class="nav ext" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener">Model catalogue ↗</a><div class="grp other">Other projects</div><a class="nav" data-go="other" href="#/other">Published ZenRoad projects.</a></nav></aside><main><section class="page" data-page="home" data-lang="en"><article class="home"><h1>Quant Methods with AI<small>Using VS Code & More</small></h1><p class="hero">Quantitative research in economics with an AI agent: the new process, agents and VS Code, data, modelling and audit.</p><p>The first three parts are open to everyone. Part 4 and the Model catalogue belong to the Account region: click to open the sign-in page (new tab).</p><div class="tiles"><a class="tile free" href="#/p1"><span class="tag">Free</span><b>Part 1 · Introduction & Roadmap</b></a><a class="tile free" href="#/p2"><span class="tag">Free</span><b>Part 2 · AI agents & VS Code</b></a><a class="tile free" href="#/p3"><span class="tag">Free</span><b>Part 3 · Data</b></a><a class="tile account" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener"><span class="tag">Account</span><b>Part 4 · Modelling & Audit</b><small>Open the sign-in page ↗</small></a><a class="tile account" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener"><span class="tag">Account</span><b>Model catalogue</b><small>Open the sign-in page ↗</small></a><a class="tile other" href="#/other"><span class="tag">Other projects</span><b>Published ZenRoad projects.</b></a></div></article></section>
+<section class="page" data-page="home" data-lang="vi"><article class="home"><h1>Nghiên cứu định lượng với AI<small>Dùng VS Code và hơn thế</small></h1><p class="hero">Nghiên cứu định lượng trong kinh tế khi làm việc cùng tác tử AI: quy trình mới, tác tử và VS Code, dữ liệu, mô hình hoá và kiểm định.</p><p>Ba phần đầu mở cho mọi người. Phần 4 và Danh mục mô hình thuộc vùng Tài khoản: bấm vào để mở trang đăng nhập (tab mới).</p><div class="tiles"><a class="tile free" href="#/p1"><span class="tag">Miễn phí</span><b>Phần 1 · Giới thiệu & Lộ trình</b></a><a class="tile free" href="#/p2"><span class="tag">Miễn phí</span><b>Phần 2 · Tác tử AI & VS Code</b></a><a class="tile free" href="#/p3"><span class="tag">Miễn phí</span><b>Phần 3 · Dữ liệu</b></a><a class="tile account" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener"><span class="tag">Tài khoản</span><b>Phần 4 · Mô hình hoá & Kiểm định</b><small>Mở trang đăng nhập ↗</small></a><a class="tile account" href="https://quantai.chuonghn90.workers.dev/" target="_blank" rel="noopener"><span class="tag">Tài khoản</span><b>Danh mục mô hình</b><small>Mở trang đăng nhập ↗</small></a><a class="tile other" href="#/other"><span class="tag">Dự án khác</span><b>Các dự án đã công bố của ZenRoad.</b></a></div></article></section>
+<section class="page" data-page="other" data-lang="vi"><article><h1>Dự án khác</h1><p>Các dự án đã công bố của ZenRoad.</p><div class="projs"><div class="proj"><span class="tag">Trò chơi học tập</span><b>Economics Arena</b><p>Trò chơi học kinh tế từ Vi mô đến Vĩ mô: thử thách, cổng kiểm tra của giảng viên và vòng Final.</p><a class="go" href="https://chuonghuynh.github.io/EcoArena/" target="_blank" rel="noopener">Mở dự án ↗</a></div><div class="proj"><span class="tag">Trò chơi học tập</span><b>Region Arena</b><p>Trò chơi kinh tế vùng: mười vùng của TP. Hồ Chí Minh trên bản đồ, với các quyết định phát triển vùng.</p><a class="go" href="https://chuonghuynh.github.io/RegionArena/" target="_blank" rel="noopener">Mở dự án ↗</a></div><div class="proj"><span class="tag">Bảng điều khiển</span><b>Quy hoạch tổng thể TP.HCM 2025–2050</b><p>Bảng điều khiển quy hoạch: dân số mười vùng, chỉ tiêu sử dụng đất, cụm công nghiệp, bản đồ gốc và bộ slide tóm tắt.</p><a class="go" href="https://qhtt-website.chuonghn90.workers.dev/#all" target="_blank" rel="noopener">Mở dự án ↗</a></div><div class="proj"><span class="tag">Sách trực tuyến</span><b>Phân tích định lượng trong kinh tế với R</b><p>Toàn văn sách: lý thuyết, mã lệnh, bảng kết quả, hình minh hoạ và dữ liệu CSV tải trực tiếp.</p><a class="go" href="https://chuonghuynh.github.io/UG_Quant/" target="_blank" rel="noopener">Mở dự án ↗</a></div></div></article></section>
+<section class="page" data-page="other" data-lang="en"><article><h1>Other projects</h1><p>Published ZenRoad projects.</p><div class="projs"><div class="proj"><span class="tag">Learning game</span><b>Economics Arena</b><p>A game for learning economics from Micro to Macro: challenges, teacher gates and a Final round.</p><a class="go" href="https://chuonghuynh.github.io/EcoArena/" target="_blank" rel="noopener">Open the project ↗</a></div><div class="proj"><span class="tag">Learning game</span><b>Region Arena</b><p>A regional-economics game: ten zones of Ho Chi Minh City on a map, with regional development decisions.</p><a class="go" href="https://chuonghuynh.github.io/RegionArena/" target="_blank" rel="noopener">Open the project ↗</a></div><div class="proj"><span class="tag">Dashboard</span><b>Ho Chi Minh City Master Plan 2025–2050</b><p>A planning dashboard: population of the ten zones, land-use targets, industrial clusters, the original maps and a summary slide deck.</p><a class="go" href="https://qhtt-website.chuonghn90.workers.dev/#all" target="_blank" rel="noopener">Open the project ↗</a></div><div class="proj"><span class="tag">Online book</span><b>Quantitative Analysis in Economics with R</b><p>The full text of the book: theory, code, result tables, figures and CSV data to download.</p><a class="go" href="https://chuonghuynh.github.io/UG_Quant/" target="_blank" rel="noopener">Open the project ↗</a></div></div></article></section>
+<section class="page" data-page="p1" data-lang="vi" data-region="free"><article><h1 id="p1-vi-phần-1--giới-thiệu-và-lộ-trình">Phần 1 — Giới thiệu và Lộ trình</h1>
+<h2 id="p1-vi-11-quy-trình-mới-nghiên-cứu-định-lượng-thay-đổi-thế-nào-khi-dùng-ai">1.1 Quy trình "mới": nghiên cứu định lượng thay đổi thế nào khi dùng AI</h2>
+<p>Nghiên cứu định lượng vẫn là một vòng lặp. Một <strong>ý tưởng</strong> trở thành <strong>giả thuyết</strong>. Giả thuyết gặp <strong>dữ liệu sẵn có</strong> và được chuyển thành <strong>mô hình</strong>. Mô hình được <strong>đánh giá</strong>, và kết quả đánh giá đưa người nghiên cứu trở lại ý tưởng. AI không thay đổi vòng lặp này. AI thay đổi cách thực hiện từng bước trong đó.</p>
+<div class="mermaid">flowchart LR
+  I[Ý tưởng] --&gt; H[Giả thuyết] --&gt; M[Mô hình hoá] --&gt; E[Đánh giá]
+  H --&gt; D[Dữ liệu sẵn có] --&gt; M
+  E -.-&gt;|điều chỉnh| I
+  E --&gt; R[Nghiên cứu và báo cáo]</div>
+<p><strong>Những gì thay đổi</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Trước khi có AI</th>
+<th>Với tác tử AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ai gõ mã</strong></td>
+<td>người nghiên cứu viết từng dòng mã để chạy từng mô hình</td>
+<td>tác tử viết, chạy và báo cáo. Ở lớp, tác tử chạy trọn một phân tích dữ liệu bảng về tiền lương trong 30 bước, mất 3 phút 7 giây</td>
+</tr>
+<tr>
+<td><strong>Tốc độ và quy mô</strong></td>
+<td>mỗi lần một mô hình theo một đặc tả, đổi mô hình phải viết lại mã mới</td>
+<td>hàng chục kịch bản trong một lần chạy: chỉ báo × biến kiểm soát × mô hình</td>
+</tr>
+<tr>
+<td><strong>Công sức dồn vào đâu</strong></td>
+<td>viết mã và gỡ lỗi</td>
+<td><strong>đặc tả</strong> yêu cầu, <strong>kiểm tra</strong> đầu ra, <strong>bảo vệ</strong> lựa chọn</td>
+</tr>
+<tr>
+<td><strong>Loại lỗi</strong></td>
+<td>mã báo lỗi và được phát hiện</td>
+<td>mã chạy được nhưng sai: một lựa chọn ngầm về mẫu, biến hay mô hình, được trả về với định dạng hoàn chỉnh</td>
+</tr>
+<tr>
+<td><strong>Khả năng tái lập</strong></td>
+<td>tuỳ thói quen của người nghiên cứu</td>
+<td>phải được thiết kế sẵn: thư mục dự án, tệp yêu cầu, tệp quy tắc, mỗi nhiệm vụ một script</td>
+</tr>
+<tr>
+<td><strong>Rủi ro chọn lọc</strong></td>
+<td>Nhà nghiên cứu hiểu rõ mô hình nhưng rất tốn công sức</td>
+<td>Nếu không đúng nguyên tắc, nhà nghiên cứu sẽ "trống rỗng" trong chính nghiên cứu của mình, Do đó, dù việc dò đặc tả gần như không tốn gì, nhưng cẩn trọng và các tiêu chí phải được cố định <em>trước</em> khi chạy</td>
+</tr>
+<tr>
+<td><strong>Kỹ năng quan trọng</strong></td>
+<td>lập trình, quy trình kinh tế lượng</td>
+<td>thiết kế nghiên cứu, phán đoán dữ liệu, kiểm định đầu ra, thiết kế quy tắc và hệ thống tác tử</td>
+</tr>
+<tr>
+<td><strong>Trách nhiệm</strong></td>
+<td>người nghiên cứu</td>
+<td><strong>vẫn là người nghiên cứu</strong>, người ký vào từng con số</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ai làm gì trong quy trình mới</strong></p>
+<table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Câu hỏi</th>
+<th>Nhà nghiên cứu</th>
+<th>Tác tử AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Câu hỏi</td>
+<td>Đại lượng cần ước lượng là gì?</td>
+<td><strong>Đề ra và quyết định</strong></td>
+<td>đề xuất cách diễn đạt</td>
+</tr>
+<tr>
+<td>2. Kiểm tra dữ liệu</td>
+<td>Các biến có tồn tại và có đúng nghĩa như ta nghĩ không?</td>
+<td>Đề ra và phê duyệt</td>
+<td><strong>chạy các kiểm tra</strong></td>
+</tr>
+<tr>
+<td>3. Thiết kế</td>
+<td>Biến thiên nào nhận diện được tác động?</td>
+<td><strong>quyết định</strong></td>
+<td>gợi ý, liệt kê phương án và mối đe doạ</td>
+</tr>
+<tr>
+<td>4. Ước lượng</td>
+<td>Bộ ước lượng nào, sai số chuẩn nào?</td>
+<td>phê duyệt</td>
+<td><strong>viết và chạy mã</strong></td>
+</tr>
+<tr>
+<td>5. Xác minh</td>
+<td>Một phép tính thứ hai có thể bác bỏ phép tính thứ nhất không?</td>
+<td><strong>thiết kế phép kiểm tra</strong></td>
+<td>chạy nó</td>
+</tr>
+<tr>
+<td>6. Báo cáo</td>
+<td>Khẳng định điều gì, với mức bất định nào?</td>
+<td><strong>Soạn thảo, ký tên</strong></td>
+<td>Hỗ trợ soạn thảo, xuất bản</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hàm ý.</strong> Tác tử có thể thực hiện mọi bước, nhưng con người phải thiết kế bước 1, 3 và 5. Bước 1 và 3 là bước nghiên cứu quan trọng trong kinh tế học và các ngành xã hội liên quan. Bước 5 là lớp bảo vệ duy nhất trước một kết quả chạy được, trông hợp lý, nhưng sai. Vì một kết quả sai giờ đến chỉ sau ba phút với định dạng hoàn chỉnh, thiếu nguyên tắc hay một phép kiểm tra có thể phải trả giá đắt hơn trước. <strong>Chú ý/ Cảnh báo.</strong> Nhà nghiên cứu thiếu cẩn trọng, không quan tâm đến bài nghiên cứu một cách thực sự, không làm nghiên cứu có nguyên tắc sẽ chỉ trở thành các nghiên cứu <strong>trống rỗng</strong>, khi đó nhà nghiên cứu trở thành <strong>trợ lý làm công việc tay chân</strong> cho AI để nghiên cứu và xuất bản.</p>
+<h2 id="p1-vi-12-ba-cấp-độ-của-quant-ai">1.2 Ba cấp độ của Quant AI</h2>
+<table>
+<thead>
+<tr>
+<th>Cấp độ</th>
+<th>AI làm gì</th>
+<th>Chạy ở đâu</th>
+<th>Nhà kinh tế bổ sung gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1 — Chat / prompt</strong></td>
+<td>trả lời câu hỏi và soạn mã để bạn sao chép rồi chạy</td>
+<td>chatbot trên trình duyệt hoặc ứng dụng AI như ChatGPT/Claude/Gemini</td>
+<td>mọi thứ còn lại: chạy, kiểm tra, ghép nối</td>
+</tr>
+<tr>
+<td><strong>L2 — Tác tử thực hiện</strong></td>
+<td>đọc tệp, viết và chạy mã, viết báo cáo</td>
+<td>tác tử trong trình soạn thảo: <strong>VS Code</strong>. Trong phiên bản này, tôi giới thiệu VScode để sử dụng cho nhà nghiên cứu thực hiện các nghiên cứu định lượng. Xin lưu ý rằng, các tác tử có thể sử dụng ở nhiều nền tảng khác nhau từ phần mềm được phát hành của chính ChatGPT/Codex, Claude, hay AntiGravity, Oblama,...Tôi giới thiệu VScode vì việc sử dụng gắn liền với việc coding quen thuộc ở nhiều phần mềm định lượng đã được tích hợp R/Python,... sẽ dễ tiếp cận và quen thuộc với người nghiên cứu định lượng.</td>
+<td>mục tiêu, quy tắc và việc đánh giá đầu ra</td>
+</tr>
+<tr>
+<td><strong>L3 — Hệ thống tác tử</strong></td>
+<td>tuân theo tệp quy tắc và kỹ năng do bạn thiết kế, chạy chuỗi tác tử</td>
+<td>tệp quy tắc, kỹ năng, script, phép kiểm tra, chạy từ terminal. Phần 5 trình bày cách thiết kế một hệ thống như vậy từ terminal. Ở phiên bản hiện tại, tôi chưa giới thiệu phần này, và phần này cần một hệ thống khác VSCode</td>
+<td>thiết kế của chính hệ thống</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ví dụ và minh hoạ</strong></p>
+<ul>
+<li><strong>L1.</strong> Hỏi chatbot "mã R cho hồi quy tiền lương với hiệu ứng cố định". Mã trông đúng. Nhưng tên biến, đường dẫn tệp và cách gom cụm đều phải sửa tay, và chưa có gì được chạy.</li>
+<li><strong>L2.</strong> Minh hoạ: chỉ một prompt, tác tử nạp dữ liệu bảng tiền lương NLSW, kiểm tra, ước lượng OLS, FE và RE, rồi viết báo cáo. Phần 4 kiểm định báo cáo đó. Trong báo cáo có ba biến được yêu cầu nhưng không tồn tại, một mô hình không ai yêu cầu, và hai kết quả RE khác nhau.</li>
+<li><strong>L3.</strong> Những lỗi ấy, khi đã bắt được một lần, trở thành quy tắc trong tệp dự án. Các quy trình lặp lại trở thành kỹ năng. Các phép kiểm tra trở thành script chạy giữa các giai đoạn.</li>
+</ul>
+<p>Khoá học chạy ở <strong>Cấp độ 2</strong> và tiến dần lên <strong>Cấp độ 3</strong>. Mỗi lỗi bắt được ở Cấp độ 2 trở thành một quy tắc viết ra, một kỹ năng hoặc một phép kiểm tra.</p>
+<h2 id="p1-vi-13-lộ-trình-phát-triển">1.3 Lộ trình phát triển</h2>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Vùng</th>
+<th>Người học làm được gì sau đó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Giới thiệu &amp; Lộ trình</td>
+<td>Miễn phí</td>
+<td>giải thích quy trình mới, xếp một nhiệm vụ vào L1, L2 hay L3, và thiết lập dự án đúng cách</td>
+</tr>
+<tr>
+<td>2 Tác tử AI &amp; VS Code</td>
+<td>Miễn phí</td>
+<td>cài đặt và cấu hình VS Code cùng tác tử; tổ chức thư mục, tệp quy tắc và mẫu</td>
+</tr>
+<tr>
+<td>3 Dữ liệu</td>
+<td>Miễn phí</td>
+<td>cho tác tử thẩm định, khám phá, mô tả và trực quan hoá một bộ dữ liệu thứ cấp, rồi kiểm tra báo cáo của nó</td>
+</tr>
+<tr>
+<td>4 Mô hình hoá &amp; Kiểm định</td>
+<td>Tài khoản</td>
+<td>thiết kế ma trận kịch bản với tiêu chí cố định trước, đọc kết quả, và kiểm định báo cáo kinh tế lượng của tác tử</td>
+</tr>
+<tr>
+<td>5 &amp; Hơn thế: hệ thống tác tử</td>
+<td>Tài khoản</td>
+<td>thiết kế một hệ thống tác tử nhỏ bằng bash và terminal: quy tắc → kỹ năng → giai đoạn → cổng kiểm tra</td>
+</tr>
+</tbody>
+</table>
+<p>Sự phát triển của chính người học cũng đi theo con đường đó. Bắt đầu ở L2 với một nhiệm vụ. Ghi lại mỗi lần chỉnh sửa thành một quy tắc. Chuyển các quy trình lặp lại thành mẫu và kỹ năng. Chỉ khi đó mới nối chúng thành một hệ thống.</p>
+<h2 id="p1-vi-14-nên-và-không-nên">1.4 Nên và Không nên</h2>
+<p><strong>Nên</strong></p>
+<ul>
+<li><p><strong>Lập thư mục dự án.</strong> Một dự án là một thư mục, gồm:</p>
+<ul>
+<li><code>data/</code> (chỉ đọc);</li>
+<li><code>scripts/</code>;</li>
+<li><code>output/</code>;</li>
+<li><code>templates/</code>;</li>
+<li>một tệp quy tắc (<code>CLAUDE.md</code> / <code>AGENTS.md</code>);</li>
+<li>một <code>WORKLOG.md</code>.</li>
+</ul>
+<p>Tác tử chỉ thấy những gì nằm trong thư mục bạn mở, và chính thư mục làm cho công việc tái lập được.</p></li>
+<li><p><strong>Giữ bộ mẫu để cải tiến liên tục.</strong> Bốn tệp lớn dần sau mỗi nhiệm vụ:</p>
+<ul>
+<li>yêu cầu có cấu trúc (<code>PROMPT_TEMPLATE.md</code>: Folder · Data · Goal · Requirements · Do · Do not · Report);</li>
+<li>tệp quy tắc dự án;</li>
+<li>mẫu script theo phong cách chung;</li>
+<li>nhật ký công việc.</li>
+</ul>
+<p>Một lỗi đã bắt được một lần trở thành một dòng trong một trong các tệp này, nên không bao giờ phải bắt lại.</p></li>
+</ul>
+<p><strong>Không nên</strong></p>
+<ul>
+<li><strong>✗ Để AI cầm lái.</strong> Nếu tác tử tự chọn câu hỏi, biến, mẫu và mô hình, kết quả là một hộp đen và bạn không thu được gì: không hiểu thêm, không có khẳng định nào bảo vệ được, không có kỹ năng mới. Đừng trở thành <strong>Người nghiên cứu trống rỗng</strong></li>
+<li><strong>✗ Chat tuỳ hứng.</strong> Một chuỗi tin nhắn không cấu trúc trộn lẫn nhiệm vụ, quy tắc và đầu ra mong đợi, và không để lại hồ sơ nào. Hãy viết yêu cầu thành tệp theo mẫu có cấu trúc, và lưu lại.</li>
+<li><strong>✗ Một phiên cho tất cả.</strong> Một phiên dài tích tụ ngữ cảnh: quyết định cũ, các thử nghiệm bỏ dở, những chỉ dẫn mâu thuẫn. Hãy dùng mỗi nhiệm vụ một phiên, chỉ bắt đầu với tệp yêu cầu của nhiệm vụ và tệp quy tắc của dự án. Chuyển kết quả giữa các phiên qua tệp, không qua trí nhớ.</li>
+</ul>
+</article></section>
+<section class="page" data-page="p1" data-lang="en" data-region="free"><article><h1 id="p1-en-part-1--introduction-and-roadmap">Part 1 — Introduction and Roadmap</h1>
+<h2 id="p1-en-11-the-new-process-how-quantitative-research-changes-with-ai">1.1 The "new" process: how quantitative research changes with AI</h2>
+<p>Quantitative research is still a cycle. An <strong>idea</strong> becomes a <strong>hypothesis</strong>. The hypothesis meets the <strong>data available</strong> and becomes a <strong>model</strong>. The model is <strong>evaluated</strong>, and the evaluation sends the researcher back to the idea. AI leaves the cycle in place and changes how each step is carried out.</p>
+<div class="mermaid">flowchart LR
+  I[Idea] --&gt; H[Hypothesis] --&gt; M[Modelling] --&gt; E[Evaluation]
+  H --&gt; D[Data available] --&gt; M
+  E -.-&gt;|revise| I
+  E --&gt; R[Research and reporting]</div>
+<p><strong>What changes</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before AI</th>
+<th>With an AI agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who types</strong></td>
+<td>the researcher writes every line of code</td>
+<td>the agent writes, runs and reports. In class it ran a full wage-panel analysis in 30 steps and 3 min 7 s</td>
+</tr>
+<tr>
+<td><strong>Speed and scale</strong></td>
+<td>one specification at a time, chosen early</td>
+<td>dozens of scenarios in one run: indicators × controls × models</td>
+</tr>
+<tr>
+<td><strong>Where the effort goes</strong></td>
+<td>coding and debugging</td>
+<td><strong>specifying</strong> the request, <strong>checking</strong> the output, <strong>defending</strong> the choice</td>
+</tr>
+<tr>
+<td><strong>Kind of error</strong></td>
+<td>code that fails and is noticed</td>
+<td>code that runs and is wrong: a silent choice of sample, variable or model, returned fully formatted</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>depends on the researcher's habits</td>
+<td>must be designed in: project folder, request files, rule files, one script per task</td>
+</tr>
+<tr>
+<td><strong>Selection risk</strong></td>
+<td>limited by the effort each model costs</td>
+<td>specification searching becomes almost free, so the criteria must be fixed <em>before</em> the run</td>
+</tr>
+<tr>
+<td><strong>Skills that matter</strong></td>
+<td>programming, the econometric routine</td>
+<td>research design, data judgement, auditing, and designing rules and agent systems</td>
+</tr>
+<tr>
+<td><strong>Responsibility</strong></td>
+<td>the researcher</td>
+<td><strong>still the researcher</strong>, who signs every number</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Who does what in the new process</strong></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Question</th>
+<th>The Researcher</th>
+<th>The AI agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Question</td>
+<td>What is the estimand?</td>
+<td><strong>decides</strong></td>
+<td>proposes wording</td>
+</tr>
+<tr>
+<td>2. Data check</td>
+<td>Do the variables exist and mean what we think?</td>
+<td>approves</td>
+<td><strong>runs the checks</strong></td>
+</tr>
+<tr>
+<td>3. Design</td>
+<td>Which variation identifies the effect?</td>
+<td><strong>decides</strong></td>
+<td>lists options and threats</td>
+</tr>
+<tr>
+<td>4. Estimate</td>
+<td>Which estimator, which standard errors?</td>
+<td>approves</td>
+<td><strong>writes and runs code</strong></td>
+</tr>
+<tr>
+<td>5. Verify</td>
+<td>Can a second calculation contradict the first?</td>
+<td><strong>designs the check</strong></td>
+<td>runs it</td>
+</tr>
+<tr>
+<td>6. Report</td>
+<td>What is claimed, with what uncertainty?</td>
+<td><strong>signs</strong></td>
+<td>drafts, renders</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The implication.</strong> The agent may carry out every step, but a person must design steps 1, 3 and 5. Steps 1 and 3 are economics. Step 5 is the only protection against an answer that runs, looks plausible, and is wrong. Because a wrong result now arrives in three minutes, fully formatted, a missing check costs more than it did before.</p>
+<h2 id="p1-en-12-three-levels-of-quant-ai">1.2 Three levels of Quant AI</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What the AI does</th>
+<th>Where it runs</th>
+<th>What the economist adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1 — Chat / prompt</strong></td>
+<td>answers questions and drafts code that you copy and run</td>
+<td>a chatbot in a browser or app</td>
+<td>everything else: running, checking, assembling</td>
+</tr>
+<tr>
+<td><strong>L2 — Agent conducts</strong></td>
+<td>reads files, writes and runs code, writes the report</td>
+<td>an agent inside an editor: <strong>VS Code</strong></td>
+<td>the goal, the rules, and the evaluation of the output</td>
+</tr>
+<tr>
+<td><strong>L3 — Agent system</strong></td>
+<td>follows rule files and skills you designed, and runs pipelines of agents</td>
+<td>rule files, skills, scripts, checks, run from the terminal</td>
+<td>the design of the system itself</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples and demos</strong></p>
+<ul>
+<li><strong>L1.</strong> Ask a chatbot for "R code for a fixed-effects wage regression". The code looks right. Variable names, file paths and clustering all have to be fixed by hand, and nothing has been run.</li>
+<li><strong>L2.</strong> The class demo: one prompt, and the agent loads the NLSW wage panel, checks it, estimates OLS, FE and RE, and writes a report. Part 4 audits that report. It contains three requested variables that do not exist, a model nobody asked for, and two different RE results.</li>
+<li><strong>L3.</strong> The same errors, caught once, become rules in a project file. Repeated procedures become skills. Checks become scripts that run between stages. Part 5 shows how to design such a system from the terminal.</li>
+</ul>
+<p>The course runs at <strong>Level 2</strong> and climbs towards <strong>Level 3</strong>. Each mistake caught at Level 2 becomes a written rule, a skill or a check.</p>
+<h2 id="p1-en-13-roadmap-for-development">1.3 Roadmap for development</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Region</th>
+<th>What the learner can do afterwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Introduction &amp; Roadmap</td>
+<td>Free</td>
+<td>explain the new process, place a task at L1, L2 or L3, and set up a project the right way</td>
+</tr>
+<tr>
+<td>2 AI agents &amp; VS Code</td>
+<td>Free</td>
+<td>install and configure VS Code with an agent; organise folders, rule files and templates</td>
+</tr>
+<tr>
+<td>3 Data</td>
+<td>Free</td>
+<td>have an agent validate, explore, describe and visualise a secondary dataset, then check its report</td>
+</tr>
+<tr>
+<td>4 Modelling &amp; Audit</td>
+<td>Account</td>
+<td>design a scenario matrix with criteria fixed in advance, read its results, and audit an agent's econometric report</td>
+</tr>
+<tr>
+<td>5 &amp; More: agent systems</td>
+<td>Account</td>
+<td>design a small system of agents with bash and the terminal: rules → skills → stages → gates</td>
+</tr>
+</tbody>
+</table>
+<p>The learner's own development follows the same path. Start at L2 on one task. Write down every correction as a rule. Move repeated procedures into templates and skills. Only then link them into a system.</p>
+<h2 id="p1-en-14-do-and-do-not">1.4 Do and Do not</h2>
+<p><strong>Do</strong></p>
+<ul>
+<li><p><strong>Establish a project folder.</strong> One project is one folder, holding <code>data/</code> (read-only), <code>scripts/</code>, <code>output/</code>, <code>templates/</code>, a rule file (<code>CLAUDE.md</code> / <code>AGENTS.md</code>) and a <code>WORKLOG.md</code>. The agent sees only what is inside the folder you open, and the folder is what makes the work reproducible.</p></li>
+<li><p><strong>Keep a template for continuous improvement.</strong> Four files grow with every task:</p>
+<ul>
+<li>the structured request (<code>PROMPT_TEMPLATE.md</code>: Folder · Data · Goal · Requirements · Do · Do not · Report);</li>
+<li>the project rule file;</li>
+<li>the house-style script template;</li>
+<li>the worklog.</li>
+</ul>
+<p>A mistake caught once becomes a line in one of these files, so it is never caught twice.</p></li>
+</ul>
+<p><strong>Do not</strong></p>
+<ul>
+<li><strong>✗ Let the AI drive.</strong> If the agent chooses the question, the variables, the sample and the model, the result is a black box, and you gain nothing from it: no understanding, no defensible claim, no skill. In class, nobody decided the outlier rule, nobody noticed 60 corrupted records, and identifiers were exported to Excel because nobody asked the agent not to.</li>
+<li><strong>✗ Chat at random.</strong> A stream of unstructured messages mixes the task, the rules and the expected output, and it leaves no record. Write the request as a file, in the structured template, and keep it.</li>
+<li><strong>✗ Use one session for everything.</strong> A single long session piles up context: old decisions, abandoned attempts and contradictory instructions. Use one session per task, with the task's request file and the project's rule file as its only starting context. Carry results between sessions through files, not through memory.</li>
+</ul>
+</article></section>
+<section class="page" data-page="p2" data-lang="vi" data-region="free"><article><h1 id="p2-vi-phần-2--tác-tử-ai-và-vs-code">Phần 2 — Tác tử AI và VS Code</h1>
+<p>@ChuongHN</p>
+<h2 id="p2-vi-21-tác-tử-ai-là-gì">2.1 Tác tử AI là gì</h2>
+<p>Chatbot trả lời. <strong>Tác tử hành động.</strong> Tác tử là một mô hình ngôn ngữ có <strong>công cụ</strong> để đọc và ghi tệp, chạy lệnh R, Python hay shell, và tìm kiếm. Nó chạy theo <strong>vòng lặp</strong>: lập kế hoạch → hành động → đọc kết quả → hành động tiếp, cho đến khi xong việc hoặc dừng lại để hỏi.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Chatbot (L1)</th>
+<th>Tác tử (L2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thấy tệp của bạn</td>
+<td>chỉ những gì bạn dán vào</td>
+<td>toàn bộ thư mục bạn mở</td>
+</tr>
+<tr>
+<td>Chạy mã</td>
+<td>không</td>
+<td>có, trong terminal/ VScode của bạn</td>
+</tr>
+<tr>
+<td>Đầu ra</td>
+<td>văn bản để bạn sao chép</td>
+<td>các tệp nó ghi ra: script, dữ liệu, báo cáo</td>
+</tr>
+<tr>
+<td>Lỗi điển hình</td>
+<td>mã sai, bạn nhận ra khi nó báo lỗi</td>
+<td><strong>kết quả trông hợp lý từ một lựa chọn sai ngầm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sự hợp lý thiếu nguyên tắc là lý do của phần ghi chú này. Lỗi của tác tử không làm chương trình dừng. Chúng chạy được, và quay về với định dạng hoàn chỉnh nhưng không có ý nghĩa phân tích, nghiên cứu và dùng để thảo luận.</p>
+<p>Các tác tử dùng cùng VS Code gồm: Dùng trực tiếp trên VScode, có thể dùng thêm các nguồn AI khác kết hợp cả miễn phí lẫn trả phí. Phần hướng dẫn này dùng được cho tất cả các nguồn, phần mềm tiếp cận khác nhau.</p>
+<h2 id="p2-vi-22-thực-hành-tốt-và-kinh-nghiệm-với-tác-tử">2.2 Thực hành tốt và kinh nghiệm với tác tử</h2>
+<p><strong>Thư mục và cấu trúc.</strong> Một dự án là một thư mục, và tác tử chỉ làm việc trong đó.</p>
+<pre><code>Project/
+├── data/            dữ liệu gốc, CHỈ ĐỌC — không ai sửa tay, kể cả tác tử
+├── scripts/         script có cấu trúc, mỗi nhiệm vụ một script
+├── output/          mọi thứ script ghi ra
+├── templates/       PROMPT_TEMPLATE.md, R_style_template.R
+├── AGENTS.md        quy tắc dự án, đọc ở mỗi lần bắt đầu
+├── prompt_&lt;task&gt;.md mỗi yêu cầu, lưu thành tệp
+└── WORKLOG.md       đã làm, đã quyết định và đã phát hiện gì, theo từng phiên</code></pre>
+<p><strong>Những thực hành rút ra từ lớp học</strong></p>
+<ol type="1">
+<li><p><strong>Chỉ dùng đường dẫn tương đối.</strong> Một prompt chứa <code>/Users/&lt;tên&gt;/…</code> sẽ hỏng trên bất kỳ máy nào khác.</p></li>
+<li><p><strong>Yêu cầu là tệp</strong>, viết theo mẫu có cấu trúc: <strong>Folder · Data · Goal · Requirements · Do · Do not · Report</strong>. Bốn dòng làm phần lớn công việc:</p>
+<ul>
+<li>"DỪNG nếu thiếu biến";</li>
+<li>"liệt kê mọi quyết định bạn đã đưa ra mà tôi không yêu cầu";</li>
+<li>"không in hoặc xuất thông tin định danh cá nhân";</li>
+<li>"N trước và sau mỗi bước".</li>
+</ul></li>
+<li><p><strong>Đặt quy tắc đúng chỗ.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cấp</th>
+<th>Tệp</th>
+<th>Được đọc khi</th>
+<th>Chứa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhiệm vụ</td>
+<td><code>prompt_&lt;task&gt;.md</code></td>
+<td>một lần</td>
+<td>dữ liệu, biến và đầu ra của nhiệm vụ này</td>
+</tr>
+<tr>
+<td>Dự án</td>
+<td><code>AGENTS.md</code></td>
+<td>ở <strong>mọi</strong> nhiệm vụ</td>
+<td>các quy tắc không đổi trong dự án</td>
+</tr>
+<tr>
+<td>Quy trình</td>
+<td>một kỹ năng (<code>SKILL.md</code> + script)</td>
+<td>khi nhiệm vụ khớp</td>
+<td>một phương pháp nhiều bước dùng lại được</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Script theo phong cách chung.</strong> Phần đầu liệt kê các quyết định D1, D2, …, rồi đến năm phần: thư viện → nạp dữ liệu → chọn biến → xử lý biến → xuất. Người xem xét kiểm tra các quyết định trong hai phút mà không phải đọc từng dòng.</p></li>
+<li><p><strong>Bắt buộc một "báo cáo có nguyên tắc"</strong>, vì "Done! All files created and verified" không phải là báo cáo. Tác tử phải trả về:</p>
+<ul>
+<li>các đầu vào đã dùng;</li>
+<li>N sau mỗi bước;</li>
+<li>mọi quyết định mà yêu cầu không nêu;</li>
+<li>các cảnh báo;</li>
+<li>mọi tệp đã ghi;</li>
+<li>những gì không làm, và vì sao.</li>
+</ul></li>
+<li><p><strong>Tin cậy có chủ đích.</strong> Tác tử chạy bất cứ thứ gì có trong thư mục. Chỉ tin cậy những thư mục bạn biết rõ nội dung.</p></li>
+</ol>
+<h2 id="p2-vi-23-sử-dụng-vs-code">2.3 Sử dụng VS Code</h2>
+<h3 id="p2-vi-tổng-quan-uxui-và-ưu-điểm">Tổng quan, UX/UI và ưu điểm</h3>
+<p>VS Code là trình soạn thảo, không phải phần mềm thống kê. Nó trở thành trạm làm việc định lượng nhờ các <strong>tiện ích mở rộng</strong>. Một cửa sổ chứa bốn thứ cạnh nhau:</p>
+<ul>
+<li>trình quản lý tệp (trái);</li>
+<li>mã nguồn <code>.qmd</code> hoặc <code>.R</code> (giữa);</li>
+<li>terminal R hoặc Python (dưới);</li>
+<li>tác tử (trong một bảng, hoặc trong terminal).</li>
+</ul>
+<p>Ưu điểm so với một chatbot cộng với một phần mềm thống kê riêng:</p>
+<ul>
+<li>tác tử thấy và chạy chính các tệp bạn dùng;</li>
+<li>mọi đầu ra là một tệp, quản lý phiên bản và chạy lại được;</li>
+<li>một tệp Quarto xuất cả phân tích lẫn văn bản ra HTML, Markdown hoặc Word;</li>
+<li>script R, Python và Stata nằm chung một dự án.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tiện ích</th>
+<th>Bổ sung</th>
+<th>Dùng cho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quarto.quarto</code></td>
+<td>cú pháp Quarto, Preview, Render</td>
+<td>báo cáo</td>
+</tr>
+<tr>
+<td><code>reditorsupport.r</code></td>
+<td>terminal R, <em>Run line</em>, trình xem đồ thị và dữ liệu</td>
+<td>ước lượng bằng R</td>
+</tr>
+<tr>
+<td><code>ms-python.python</code>, <code>ms-python.vscode-pylance</code></td>
+<td>chọn trình thông dịch, kiểm tra mã</td>
+<td>kiểm tra bằng Python</td>
+</tr>
+<tr>
+<td><code>ms-toolsai.jupyter</code></td>
+<td>ô tương tác, notebook</td>
+<td>khám phá</td>
+</tr>
+<tr>
+<td><code>davidanson.vscode-markdownlint</code></td>
+<td>kiểm tra phong cách Markdown</td>
+<td>prompt, README, báo cáo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p2-vi-cài-đặt-và-thiết-lập-danh-sách-năm-phút">Cài đặt và thiết lập (danh sách năm phút)</h3>
+<ol type="1">
+<li>Cài VS Code, R (≥ 4.4), Python (≥ 3.11) và Quarto (≥ 1.5).</li>
+<li>Trong R, cài <code>languageserver</code> và <code>httpgd</code> (tự hoàn thành mã và trình xem đồ thị).</li>
+<li>Cài các tiện ích ở trên (<code>Cmd+Shift+X</code>).</li>
+<li>Mở <strong>thư mục dự án</strong>, không bao giờ mở một tệp đơn lẻ (<code>File → Open Folder…</code>).</li>
+<li>Chọn trình thông dịch Python và mở terminal R từ bảng lệnh (<code>Cmd+Shift+P</code>).</li>
+</ol>
+<p>Lần mở đầu tiên, VS Code hiện <strong>Restricted Mode</strong>: tệp <code>.qmd</code> hiển thị như văn bản thường và không chạy được mã nào. Đây là tính năng an toàn, không phải lỗi. Chỉ chọn <em>Manage → Trust</em> cho thư mục bạn biết rõ. Ảnh chụp màn hình nằm trong thư mục lớp học: <code>img/02_first_open_restricted.png</code>.</p>
+<h3 id="p2-vi-tác-tử-ai-trong-vs-code-và-hơn-thế">Tác tử AI trong VS Code, và hơn thế</h3>
+<ul>
+<li><strong>Claude Code/Codex/Copilot trong terminal tích hợp</strong> trong bảng tiện ích. Nó đọc <code>AGENTS.md</code>.</li>
+<li><strong>&amp; Hơn thế.</strong> Cùng một tác tử chạy được bên ngoài trình soạn thảo, từ terminal và từ script. Đó là cánh cửa vào Cấp độ 3: nhiều tác tử với vai trò, quy tắc và cổng kiểm tra riêng, được nối bằng script bash thành một chuỗi. Nội dung này nằm ở phần 5.</li>
+</ul>
+</article></section>
+<section class="page" data-page="p2" data-lang="en" data-region="free"><article><h1 id="p2-en-part-2--ai-agents-and-vs-code">Part 2 — AI agents and VS Code</h1>
+<h2 id="p2-en-21-what-an-ai-agent-is">2.1 What an AI agent is</h2>
+<p>A chatbot answers. An <strong>agent acts</strong>. It is a language model with <strong>tools</strong>, which let it read and write files, run R, Python or shell commands, and search. It runs in a <strong>loop</strong>: plan → act → read the result → act again, until the task is done or it stops to ask.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Chatbot (L1)</th>
+<th>Agent (L2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sees your files</td>
+<td>only what you paste</td>
+<td>the whole folder you open</td>
+</tr>
+<tr>
+<td>Runs code</td>
+<td>no</td>
+<td>yes, in your terminal</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>text you copy</td>
+<td>files it writes: scripts, data, reports</td>
+</tr>
+<tr>
+<td>Typical error</td>
+<td>wrong code you notice when it fails</td>
+<td><strong>plausible results from a silent wrong choice</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the reason for this course. An agent's mistakes do not crash. They run, and they come back formatted.</p>
+<p>Agents used with VS Code include <strong>Claude Code</strong> (terminal command <code>claude</code> or the extension panel) and <strong>GitHub Copilot's agent mode</strong>. Each reads a project rule file at the start of every task: Claude Code reads <code>CLAUDE.md</code>, and Copilot reads <code>AGENTS.md</code>. The class project keeps both files with identical content.</p>
+<h2 id="p2-en-22-good-practice-and-experience-with-agents">2.2 Good practice and experience with agents</h2>
+<p><strong>Folder and structure.</strong> One project is one folder, and the agent is confined to it.</p>
+<pre><code>Project/
+├── data/            raw data, READ-ONLY — never edited by hand or by the agent
+├── scripts/         structured scripts, one per task
+├── output/          everything the scripts write
+├── templates/       PROMPT_TEMPLATE.md, R_style_template.R
+├── CLAUDE.md        project rules, read at every start (= AGENTS.md)
+├── prompt_&lt;task&gt;.md each request, saved as a file
+└── WORKLOG.md       what was done, decided and found, session by session</code></pre>
+<p><strong>Practices learned in class</strong></p>
+<ol type="1">
+<li><p><strong>Relative paths only.</strong> A prompt with <code>/Users/&lt;name&gt;/…</code> fails on any other machine.</p></li>
+<li><p><strong>Requests are files</strong>, written in the structured template: <strong>Folder · Data · Goal · Requirements · Do · Do not · Report</strong>. Four lines do most of the work:</p>
+<ul>
+<li>"STOP if a variable is missing";</li>
+<li>"list every decision you made that I did not specify";</li>
+<li>"do not print or export personal identifiers";</li>
+<li>"N before and after every step".</li>
+</ul></li>
+<li><p><strong>Put each rule where it belongs.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>File</th>
+<th>Read when</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td><code>prompt_&lt;task&gt;.md</code></td>
+<td>once</td>
+<td>this task's data, variables and outputs</td>
+</tr>
+<tr>
+<td>Project</td>
+<td><code>CLAUDE.md</code> / <code>AGENTS.md</code></td>
+<td>at <strong>every</strong> task</td>
+<td>rules that never change in this project</td>
+</tr>
+<tr>
+<td>Procedure</td>
+<td>a skill (<code>SKILL.md</code> + scripts)</td>
+<td>when the task matches</td>
+<td>a reusable multi-step method</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Use a house-style script.</strong> It has a header listing decisions D1, D2, … and five sections: libraries → loading → variable selection → manipulation → export. A reviewer can check the decisions in two minutes without reading every line.</p></li>
+<li><p><strong>Require a report contract</strong>, because "Done! All files created and verified" is not a report. The agent must return:</p>
+<ul>
+<li>the inputs it used;</li>
+<li>N after every step;</li>
+<li>every decision it made that the request did not specify;</li>
+<li>its warnings;</li>
+<li>every file it wrote;</li>
+<li>what it did not do, and why.</li>
+</ul></li>
+<li><p><strong>Trust deliberately.</strong> An agent runs whatever the folder contains. Trust only folders whose content you know.</p></li>
+</ol>
+<h2 id="p2-en-23-using-vs-code">2.3 Using VS Code</h2>
+<h3 id="p2-en-overview-uxui-and-advantages">Overview, UX/UI and advantages</h3>
+<p>VS Code is an editor, not a statistics package. It becomes a quant workstation through extensions. One window holds four things side by side:</p>
+<ul>
+<li>the file explorer (left);</li>
+<li>the source, a <code>.qmd</code> or <code>.R</code> file (centre);</li>
+<li>the R or Python terminal (bottom);</li>
+<li>the agent, in a panel or in the terminal.</li>
+</ul>
+<p>The advantages over a chatbot plus a separate statistics package:</p>
+<ul>
+<li>the agent sees and runs the same files you do;</li>
+<li>every output is a file you can version and re-run;</li>
+<li>one Quarto file renders the analysis and the text together, to HTML, Markdown or Word;</li>
+<li>R, Python and Stata scripts sit in the same project.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Adds</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quarto.quarto</code></td>
+<td>Quarto syntax, Preview, Render</td>
+<td>reports</td>
+</tr>
+<tr>
+<td><code>reditorsupport.r</code></td>
+<td>R terminal, <em>Run line</em>, plot and data viewer</td>
+<td>estimation in R</td>
+</tr>
+<tr>
+<td><code>ms-python.python</code>, <code>ms-python.vscode-pylance</code></td>
+<td>interpreter selection, linting</td>
+<td>Python checks</td>
+</tr>
+<tr>
+<td><code>ms-toolsai.jupyter</code></td>
+<td>interactive cells, notebooks</td>
+<td>exploratory work</td>
+</tr>
+<tr>
+<td><code>davidanson.vscode-markdownlint</code></td>
+<td>Markdown style checks</td>
+<td>prompts, READMEs, reports</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p2-en-installing-and-setting-up-five-minute-checklist">Installing and setting up (five-minute checklist)</h3>
+<ol type="1">
+<li>Install VS Code, R (≥ 4.4), Python (≥ 3.11) and Quarto (≥ 1.5).</li>
+<li>In R, install <code>languageserver</code> and <code>httpgd</code> (autocompletion and the plot viewer).</li>
+<li>Install the extensions above (<code>Cmd+Shift+X</code>).</li>
+<li>Open <strong>the project folder</strong>, never a single file (<code>File → Open Folder…</code>).</li>
+<li>Select the Python interpreter and start an R terminal from the command palette (<code>Cmd+Shift+P</code>).</li>
+</ol>
+<p>On the first open, VS Code shows <strong>Restricted Mode</strong>: the <code>.qmd</code> appears as plain text and no code can run. This is a safety feature, not an error. Choose <em>Manage → Trust</em> only for a folder you know. The screenshot is in the class folder: <code>img/02_first_open_restricted.png</code>.</p>
+<h3 id="p2-en-ai-agents-in-vs-code-and-more">AI agents in VS Code, and more</h3>
+<ul>
+<li><strong>Claude Code in the integrated terminal</strong> (<code>claude</code>) or in the extension panel. It reads <code>CLAUDE.md</code>.</li>
+<li><strong>GitHub Copilot agent mode</strong> in the chat panel. It reads <code>AGENTS.md</code>.</li>
+<li><strong>&amp; More.</strong> The same agent runs outside the editor, from the terminal and from scripts. That is the door to Level 3, where several agents with separate roles, rules and gates are joined by bash scripts into a pipeline. This is covered in part 5.</li>
+</ul>
+</article></section>
+<section class="page" data-page="p3" data-lang="vi" data-region="free"><article><h1 id="p3-vi-phần-3--dữ-liệu-thẩm-định-khám-phá-mô-tả-định-dạng">Phần 3 — Dữ liệu: thẩm định, khám phá, mô tả, định dạng</h1>
+<h2 id="p3-vi-30-giả-định-tiên-quyết">3.0 Giả định tiên quyết</h2>
+<p>Phần này giả định những người đọc tới phần này có:</p>
+<ul>
+<li>Biết: <strong>cái nhìn tổng quan về các mô hình kinh tế lượng</strong>: Các mô hình định lượng phổ biến, các nguyên tắc trong xác định mô hình và đánh giá hiệu quả mô hình;</li>
+<li><strong>không cần giới thiệu lại quy trình nghiên cứu định lượng</strong>, vì phần 1 đã đặt phần này vào vòng lặp nghiên cứu;</li>
+<li>làm việc với <strong>dữ liệu thứ cấp</strong>: trong phần giới thiệu này tiếp cận định lượng chủ yếu dựa trên dữ liệu thứ cấp.</li>
+</ul>
+<p>Tác tử làm việc ở <strong>Cấp độ 2</strong>: đọc tệp, viết mã R, chạy và báo cáo. <strong>Người phân tích đặt mục tiêu, thiết kế lộ trình và các quy tắc, đồng thời kiểm tra báo cáo.</strong></p>
+<h2 id="p3-vi-31-thẩm-định-và-khám-phá-dữ-liệu">3.1 Thẩm định và khám phá dữ liệu</h2>
+<p>Nguyên tắc sử dụng AI trong khám phá dữ liệu hãy bắt đầu với 4 phần cụ thể sau, nó làm cho tác tử đáng tin cậy hơn rất nhiều:</p>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Trả lời câu hỏi</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Goal</strong> (mục tiêu)</td>
+<td>Công việc để làm gì?</td>
+<td>khám phá và làm sạch VHLSS 2020 trước khi phân tích</td>
+</tr>
+<tr>
+<td><strong>Rule</strong> (quy tắc)</td>
+<td>Tác tử luôn phải / không bao giờ được làm gì?</td>
+<td>chỉ dùng mã R</td>
+</tr>
+<tr>
+<td><strong>Requirements</strong> (yêu cầu)</td>
+<td>Kiểm tra những gì, theo thứ tự nào?</td>
+<td>bộ dữ liệu so với bảng hỏi; giá trị thiếu; khớp nhãn với giá trị</td>
+</tr>
+<tr>
+<td><strong>Report</strong> (báo cáo)</td>
+<td>Phải trả về gì?</td>
+<td>tóm tắt dữ liệu và kết quả từng yêu cầu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trình tự thẩm định</strong></p>
+<ol type="1">
+<li><p><strong>Kiểm kê và khoá.</strong> Liệt kê các tệp và cấp dữ liệu của chúng (hộ, cá nhân, xã). Kiểm tra mỗi dòng là một đơn vị và khoá là duy nhất. Người nghiên cứu phải là người hiểu trước dữ liệu để kiểm tra song song, đặc biệt là các khoá dữ liệu (các biến xác định quan sát cụ thể theo từng cấp độ)</p></li>
+<li><p><strong>Quyền riêng tư.</strong> Loại bỏ tên, địa chỉ và số điện thoại ngay khi nạp, trước khi in ra bất cứ thứ gì. Khi ghép dữ liệu, các thông tin này có thể bị xuất ra Excel nếu không ai dặn tác tử đừng làm vậy.</p></li>
+<li><p><strong>Giá trị thiếu (missing).</strong> Tách giá trị thiếu <em>cấu trúc</em>, do mẫu phiếu hoặc bước nhảy câu hỏi, khỏi trường hợp không trả lời thật. Ví dụ: trong dữ liệu VHLSS 2020, nhiều khối bị thiếu vì chỉ hộ dùng phiếu 1 mới trả lời các mô-đun chi tiêu.</p></li>
+<li><p><strong>Nhãn so với giá trị (cơ học).</strong> Các mã quan sát có thể có nhãn, đặc biệt là dữ liệu khảo sát, và mọi biến có nhãn phải mang đúng mã của bảng hỏi.</p></li>
+<li><p><strong>Nhãn so với bảng hỏi (nội dung).</strong> Nhãn không phải định nghĩa. Ví dụ trong dữ liệu VHLSS <code>m4b21b</code> nghe như một chỉ báo thiên tai. Bảng hỏi cho thấy câu này chỉ hỏi những hộ <em>không có</em> thu nhập chăn nuôi, nên nó không đo mức phơi nhiễm thiên tai.</p></li>
+<li><p><strong>Lỗi trước, ngoại lai sau.</strong> Truy các giá trị bất khả về đúng bản ghi và loại chúng <em>trước</em> khi tính bất kỳ phân vị nào. Ví dụ: trong dữ liệu VHLSS khi rà soát sẽ phát hiện 60 bản ghi Lào Cai có:</p>
+<ul>
+<li>mã nằm ngoài bảng hỏi;</li>
+<li>thiếu thông tin địa bàn;</li>
+<li>thu nhập lên tới 9,8 triệu tỷ đồng.</li>
+</ul>
+<p>Ngưỡng P99 của tác tử đã được tính khi các bản ghi này vẫn còn trong dữ liệu.</p></li>
+</ol>
+<p><strong>Ghép các vòng khảo sát.</strong> Kiểm tra khoá là duy nhất. Báo cáo số khớp, số chỉ có bên trái và số chỉ có bên phải. Sau đó <strong>xác minh rằng các đơn vị "khớp" thật sự là cùng một đơn vị</strong>, bằng độ trùng của danh sách thành viên: tuổi, giới tính và chủ hộ có nhất quán không.</p>
+<h2 id="p3-vi-32-mô-tả-và-trực-quan-hoá">3.2 Mô tả và trực quan hoá</h2>
+<ul>
+<li><p><strong>Phân phối trước tiên.</strong> Với mỗi biến quan tâm, báo cáo số giá trị 0, độ lệch và các giá trị cực trị, kèm N. Vẽ histogram hoặc mật độ theo thang log cho thu nhập, và biểu đồ cột cho các mã phân loại.</p></li>
+<li><p><strong>Quy tắc ngoại lai là lựa chọn của người nghiên cứu</strong>, và phải được ghi lại. Các phương án gồm cắt ở P99, winsorize, hoặc một quy tắc riêng cho từng biến. Quy tắc áp cho <em>một trong hai</em> khoản thu nhập (quy tắc "dòng chung") loại nhiều hộ hơn quy tắc áp riêng cho từng khoản.</p></li>
+<li><p><strong>Bảng mô tả báo cáo N ở mỗi dòng.</strong> Một con số N duy nhất dưới bảng che giấu những dòng bị mất quan sát.</p></li>
+<li><p><strong>Tệp Data Context.</strong> Sản phẩm dùng lại được nhiều nhất của tác tử là một tệp Markdown mô tả dữ liệu:</p>
+<ul>
+<li>đơn vị và khoá;</li>
+<li>các biến định danh cần loại;</li>
+<li>các mẫu phiếu;</li>
+<li>các khối thiếu đã được giải thích;</li>
+<li>các lỗi đã biết;</li>
+<li>các biến có nhãn gây hiểu nhầm;</li>
+<li>ghi chú về mã hoá ký tự.</li>
+</ul>
+<p>Hãy sinh tệp này từ mã để nó không bao giờ mâu thuẫn với dữ liệu.</p></li>
+</ul>
+<h2 id="p3-vi-33-định-dạng-và-kinh-nghiệm-thực-tế">3.3 Định dạng và kinh nghiệm thực tế</h2>
+<table>
+<thead>
+<tr>
+<th>Định dạng</th>
+<th>Chứa</th>
+<th>Lưu ý thực tế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.dta</code> (Stata)</td>
+<td>dữ liệu <strong>và</strong> nhãn biến, nhãn giá trị</td>
+<td>nhãn chính là sổ mã hoá; đọc bằng <code>haven</code> / <code>pandas.read_stata</code></td>
+</tr>
+<tr>
+<td><code>.csv</code></td>
+<td>chỉ dữ liệu</td>
+<td>mất nhãn; ghi rõ bảng mã ký tự và dấu thập phân</td>
+</tr>
+<tr>
+<td><code>.xlsx</code></td>
+<td>dữ liệu, thường được định dạng thủ công</td>
+<td>tiêu đề gộp ô, ghi chú trong ô; không bao giờ là bản dùng để phân tích</td>
+</tr>
+<tr>
+<td>bảng hỏi <code>.xls</code> / <code>.pdf</code></td>
+<td>ý nghĩa của từng mã</td>
+<td>các tệp VHLSS cũ dùng <strong>mã TCVN3</strong>: phải chuyển mã trước khi đọc</td>
+</tr>
+<tr>
+<td><code>.md</code></td>
+<td>Data Context, báo cáo, quy tắc</td>
+<td>trí nhớ của tác tử và danh mục kiểm tra của người xem xét</td>
+</tr>
+<tr>
+<td><code>.qmd</code> → <code>.html</code> / <code>.docx</code></td>
+<td>phân tích và văn bản trong một tệp</td>
+<td>xuất lại từ đầu; mọi con số đều từ mã</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kinh nghiệm thực tế từ lớp học</strong></p>
+<ul>
+<li>Làm việc trên bản sao: <code>data/</code> là chỉ đọc, mọi đầu ra ghi vào <code>output/</code>.</li>
+<li>Mỗi nhiệm vụ một script có cấu trúc, với các quyết định D1–D4 ở phần đầu. Chạy lại từ dữ liệu gốc phải cho ra cùng một tệp.</li>
+<li>Yêu cầu <strong>N sau mỗi bước</strong>. Một mẫu co lại mà không có giải thích là dấu hiệu lỗi phổ biến nhất.</li>
+<li>Xem xét báo cáo dữ liệu của tác tử theo danh mục chín điểm: khoá · quyền riêng tư · giá trị thiếu · lỗi trước ngoại lai · mã · ý nghĩa · phân phối · quyết định · Khả năng tái lập.</li>
+</ul>
+</article></section>
+<section class="page" data-page="p3" data-lang="en" data-region="free"><article><h1 id="p3-en-part-3--data-validation-exploration-description-formats">Part 3 — Data: validation, exploration, description, formats</h1>
+<h2 id="p3-en-30-prerequisite-assumptions">3.0 Prerequisite assumptions</h2>
+<p>This part assumes the learner:</p>
+<ul>
+<li>has an <strong>overview of econometric models</strong>: OLS, panel FE/RE, limited-dependent-variable models and causal designs;</li>
+<li>needs <strong>no introduction to the quantitative research process</strong>, because part 1 places this part inside the cycle;</li>
+<li>works with <strong>secondary datasets</strong>: surveys and panels collected by others, documented by a questionnaire and a codebook. The class examples are the Vietnam Household Living Standards Survey (VHLSS, 2018, 2020 and 2022) and the NLSW young-women wage panel (1968–1988).</li>
+</ul>
+<p>The agent works at <strong>Level 2</strong>: it reads the files, writes R code, runs it and reports. <strong>The economist sets the goal and the rules, and checks the report.</strong></p>
+<h2 id="p3-en-31-data-validation-and-exploration">3.1 Data validation and exploration</h2>
+<p>The class request was four lines long. It already had the four parts that make an agent reliable:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Question it answers</th>
+<th>Class request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Goal</strong></td>
+<td>What is the work for?</td>
+<td>explore and clean VHLSS 2020 before analysis</td>
+</tr>
+<tr>
+<td><strong>Rule</strong></td>
+<td>What must the agent always or never do?</td>
+<td>only R code</td>
+</tr>
+<tr>
+<td><strong>Requirements</strong></td>
+<td>Which checks, in which order?</td>
+<td>datasets vs questionnaire; missing values; label–value alignment</td>
+</tr>
+<tr>
+<td><strong>Report</strong></td>
+<td>What must come back?</td>
+<td>a summary of the data and of every requirement</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The validation sequence</strong></p>
+<ol type="1">
+<li><strong>Inventory and keys.</strong> List the files and their levels (household, person, commune). Check that one row is one unit and that the key is unique.</li>
+<li><strong>Privacy.</strong> Drop names, addresses and phone numbers at load, before anything is printed. The class merge exported them to Excel because nobody asked the agent not to.</li>
+<li><strong>Missing values.</strong> Separate <em>structural</em> missingness, which follows from the questionnaire form or a skip pattern, from real non-response. In VHLSS 2020, large blocks are missing because only form 1 households answered the expenditure modules.</li>
+<li><strong>Labels vs values (mechanical).</strong> Every observed code should have a label, and every labelled variable should carry the questionnaire's codes.</li>
+<li><strong>Labels vs questionnaire (substantive).</strong> A label is not a definition. <code>m4b21b</code> reads like a disaster indicator. The questionnaire shows it is asked only of households <em>without</em> livestock income, so it is not a disaster-exposure measure.</li>
+<li><strong>Errors before outliers.</strong> Trace impossible values to their records and exclude them <em>before</em> computing any percentile. In class, 60 Lào Cai records had a code outside the questionnaire, a missing location and incomes of up to 9.8 quadrillion đồng. The agent's P99 cut-offs had been computed with those records still inside.</li>
+</ol>
+<p><strong>Merging waves.</strong> Check that the key is unique. Report matched, left-only and right-only counts. Then <strong>validate that "matched" units are the same units</strong>, by roster overlap: age, sex and household-head consistency. In class, most 2018–2020 "matches" were not the same households.</p>
+<h2 id="p3-en-32-description-and-visualisation">3.2 Description and visualisation</h2>
+<ul>
+<li><strong>Distributions first.</strong> For each variable of interest, report zeros, skewness and extreme values, each with N. Plot histograms or densities on a log scale for incomes, and bar charts for categorical codes.</li>
+<li><strong>Outlier rules are the economist's choice</strong>, and the choice must be written down. Options include trimming at P99, winsorising, or a rule per variable. A rule applied to <em>either</em> of two incomes (the "common-row" rule) drops more households than one applied to each income separately, and in class the agent made that choice silently.</li>
+<li><strong>Descriptive tables report N in every row.</strong> A single N under a table hides the rows that lost observations.</li>
+<li><strong>The Data Context file.</strong> The agent's most reusable product is a Markdown file describing the data: the unit and key, the identifiers to drop, the forms, the explained missing blocks, the known errors, the variables whose label misleads, and encoding notes. Generate it from code so that it never disagrees with the data.</li>
+</ul>
+<h2 id="p3-en-33-formats-and-practical-experience">3.3 Formats and practical experience</h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Holds</th>
+<th>Practical note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.dta</code> (Stata)</td>
+<td>data <strong>and</strong> variable and value labels</td>
+<td>labels are the codebook; read them with <code>haven</code> / <code>pandas.read_stata</code></td>
+</tr>
+<tr>
+<td><code>.csv</code></td>
+<td>data only</td>
+<td>labels lost; state the encoding and the decimal mark</td>
+</tr>
+<tr>
+<td><code>.xlsx</code></td>
+<td>data, often hand-formatted</td>
+<td>merged headers and notes in cells; never the analysis copy</td>
+</tr>
+<tr>
+<td><code>.xls</code> / <code>.pdf</code> questionnaires</td>
+<td>the meaning of each code</td>
+<td>old VHLSS files are <strong>TCVN3-encoded</strong>: decode them before reading</td>
+</tr>
+<tr>
+<td><code>.md</code></td>
+<td>Data Context, reports, rules</td>
+<td>the agent's memory and the reviewer's checklist</td>
+</tr>
+<tr>
+<td><code>.qmd</code> → <code>.html</code> / <code>.docx</code></td>
+<td>analysis and text in one file</td>
+<td>render from scratch; every number from code</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practical experience from class</strong></p>
+<ul>
+<li>Work on a copy: <code>data/</code> is read-only and every output goes to <code>output/</code>.</li>
+<li>Keep one structured script per task, with decisions D1–D4 in its header. Re-running it from the raw data must give the same file.</li>
+<li>Ask for <strong>N after every step</strong>. A sample that shrinks without an explanation is the most common sign of an error.</li>
+<li>Review the agent's data report with the nine-point checklist: keys · privacy · missing · errors before outliers · codes · meaning · distributions · decisions · reproducible.</li>
+</ul>
+</article></section>
+<footer><span data-lang="vi">© 2026</span><span data-lang="en">© 2026</span> · ZenRoad · @chuonghn</footer></main></div>
+<div id="lb"><img alt=""></div>
+<script type="module">
+const IMG = {};
+document.querySelectorAll("img[data-img]").forEach(i=>i.src="data:image/png;base64,"+IMG[i.dataset.img]);
+const lb=document.getElementById("lb");
+document.addEventListener("click",e=>{const i=e.target.closest("img.shot");if(i){lb.querySelector("img").src=i.src;lb.classList.add("on");}else if(e.target.closest("#lb"))lb.classList.remove("on");});
+let lang = localStorage.getItem("qa-lang") || "vi";
+function route(){
+  const pid = (location.hash.match(/^#\/(\w+)/)||[,"home"])[1];
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on", p.dataset.page===pid && p.dataset.lang===lang));
+  document.querySelectorAll("nav").forEach(n=>n.style.display = n.dataset.lang===lang ? "" : "none");
+  document.querySelectorAll("footer [data-lang]").forEach(n=>n.style.display = n.dataset.lang===lang ? "" : "none");
+  document.querySelectorAll("a.nav").forEach(a=>a.classList.toggle("on", a.dataset.go===pid));
+  document.querySelectorAll(".toc").forEach(t=>t.classList.toggle("on", t.dataset.toc===pid));
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.l===lang));
+  document.documentElement.lang = lang;
+  if (!location.hash.includes("-")) window.scrollTo(0,0);
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem("qa-lang",lang);route();});
+// in-page anchors: keep the page route, scroll to the heading
+document.addEventListener("click", e=>{
+  const a = e.target.closest('a[href^="#"]'); if(!a || a.getAttribute("href").startsWith("#/")) return;
+  const el = document.getElementById(a.getAttribute("href").slice(1)); if(!el) return;
+  e.preventDefault(); el.scrollIntoView({behavior:"smooth"});
+});
+window.addEventListener("hashchange", route); route();
+try { const m = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      m.default.initialize({startOnLoad:false, theme:"neutral"}); await m.default.run({querySelector:".mermaid"}); }
+catch(e) { document.querySelectorAll(".mermaid").forEach(d=>d.style.whiteSpace="pre"); }
+</script></body></html>
